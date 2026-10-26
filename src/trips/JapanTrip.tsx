@@ -26,6 +26,7 @@ const food: Spot[] = [
     area: "Chiyoda City, Tokyo",
     note: "Enjoy delicious, fatty eel served as Hitsumabushi (served over rice in a wooden bowl with green tea poured over)",
     src: "https://pub-e607f1b3e5cd407c80ae57baa3c09ecc.r2.dev/assets/travel/japan/food/unagi-minokin.webp",
+    orientation: "landscape",
   },
   {
     name: "Shimokita SABA Shokudo Sasuke Sakaba",
@@ -225,7 +226,6 @@ const places: Spot[] = [
     area: "Tokyo",
     note: "A massive, multi-story discount store known for its huge selection of souvenirs, cosmetics, electronics, costumes, and unique Japanese goods.",
     src: "https://pub-e607f1b3e5cd407c80ae57baa3c09ecc.r2.dev/assets/travel/japan/places/mega-don-quijote.webp",
-    orientation: "landscape",
   },
   {
     name: "Trefac Style Shimokitazawa",
