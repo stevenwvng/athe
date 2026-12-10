@@ -1,0 +1,130 @@
+.edition {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 80px);
+  display: grid;
+  grid-template-rows: 64px 1fr;
+}
+
+.editionNav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+}
+
+.editionNav p {
+  margin: 0;
+  color: var(--plant-400);
+  font-size: 0.58rem;
+  letter-spacing: 0.17em;
+}
+
+.editionNav p span {
+  color: var(--ink-muted);
+}
+
+.editionContent {
+  min-height: calc(100vh - 144px);
+  animation: revealEdition 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes revealEdition {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.editionPanel {
+  min-height: calc(100vh - 144px);
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.scatter {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 144px);
+  min-height: 650px;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.scatter img {
+  position: absolute;
+  width: clamp(175px, 18vw, 260px);
+  height: auto;
+  user-select: none;
+  cursor: grab;
+  filter: saturate(0.94);
+  transition:
+    filter 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.scatter img:hover {
+  filter: saturate(1);
+  box-shadow: 0 18px 50px rgb(47 52 48 / 10%);
+}
+
+.scatter img:active {
+  cursor: grabbing;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .edition {
+    min-height: calc(100svh - 80px);
+    grid-template-rows: 56px 1fr;
+  }
+
+  .editionContent,
+  .editionPanel {
+    min-height: calc(100svh - 136px);
+  }
+
+  .scatter {
+    display: flex;
+    height: auto;
+    min-height: calc(100svh - 136px);
+    padding: 45px 0 70px;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+    overflow: visible;
+    touch-action: auto;
+  }
+
+  .scatter img {
+    position: static;
+    width: min(78vw, 310px);
+    transform: none !important;
+    cursor: default;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editionContent {
+    animation: none;
+  }
+
+  .scatter img {
+    transition: none;
+  }
+}

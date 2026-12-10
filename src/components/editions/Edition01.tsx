@@ -1,9 +1,6 @@
 import React, { useRef, useState } from "react";
-import styles from "../../pages/styles/HomePage.module.css";
-
-type SS26SeasonProps = {
-  label: string;
-};
+import styles from "../../pages/styles/EditionPage.module.css";
+import menuStyles from "../../pages/styles/Menu.module.css";
 
 const images = [
   "https://pub-e607f1b3e5cd407c80ae57baa3c09ecc.r2.dev/assets/home/ss26/athe-poster.webp",
@@ -11,6 +8,9 @@ const images = [
   "https://pub-e607f1b3e5cd407c80ae57baa3c09ecc.r2.dev/assets/home/ss26/img-0115.webp",
   "https://pub-e607f1b3e5cd407c80ae57baa3c09ecc.r2.dev/assets/home/ss26/untitled-artwork-5.webp",
 ] as const;
+
+const menuImage =
+  "https://pub-e607f1b3e5cd407c80ae57baa3c09ecc.r2.dev/assets/cafe/athe-drink-menu.webp";
 
 const initialLayout = [
   { xPct: 18, yPct: 12, rotate: -7 },
@@ -23,7 +23,7 @@ const initialPositions = images.map((_, index) => ({
   ...initialLayout[index % initialLayout.length],
 }));
 
-const SS26Season: React.FC<SS26SeasonProps> = ({ label }) => {
+const Edition01: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [positions, setPositions] = useState(initialPositions);
   const [dragging, setDragging] = useState<number | null>(null);
@@ -82,32 +82,42 @@ const SS26Season: React.FC<SS26SeasonProps> = ({ label }) => {
   };
 
   return (
-    <section className={styles.seasonPanel} aria-label={label}>
-      <div
-        ref={containerRef}
-        className={styles.scatter}
-        onPointerMove={handlePointerMove}
-        onPointerUp={() => setDragging(null)}
-        onPointerCancel={() => setDragging(null)}
-      >
-        {images.map((src, index) => (
+    <>
+      <section className={styles.editionPanel} aria-label="01">
+        <div
+          ref={containerRef}
+          className={styles.scatter}
+          onPointerMove={handlePointerMove}
+          onPointerUp={() => setDragging(null)}
+          onPointerCancel={() => setDragging(null)}
+        >
+          {images.map((src, index) => (
+            <img
+              key={src}
+              src={src}
+              alt={`01 scanned study ${index + 1}`}
+              draggable={false}
+              onPointerDown={(event) => handlePointerDown(index, event)}
+              style={{
+                left: `${positions[index].xPct}%`,
+                top: `${positions[index].yPct}%`,
+                transform: `rotate(${positions[index].rotate}deg)`,
+                zIndex: zIndices[index],
+              }}
+            />
+          ))}
+        </div>
+      </section>
+      <section className={menuStyles.page}>
+        <figure className={menuStyles.menu}>
           <img
-            key={src}
-            src={src}
-            alt={`${label} scanned study ${index + 1}`}
-            draggable={false}
-            onPointerDown={(event) => handlePointerDown(index, event)}
-            style={{
-              left: `${positions[index].xPct}%`,
-              top: `${positions[index].yPct}%`,
-              transform: `rotate(${positions[index].rotate}deg)`,
-              zIndex: zIndices[index],
-            }}
+            src={menuImage}
+            alt="Athe drink menu featuring kinako iced latte, muscovado latte, rose latte, iced matcha latte, and iced hojicha latte. All drinks are lactose free; cream tops contain dairy."
           />
-        ))}
-      </div>
-    </section>
+        </figure>
+      </section>
+    </>
   );
 };
 
-export default SS26Season;
+export default Edition01;

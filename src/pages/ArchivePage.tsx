@@ -1,16 +1,16 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { archivedHomeSeasons } from "../data/homeSeasons";
+import { editions } from "../data/editions";
 import styles from "./styles/ArchivePage.module.css";
 
 const ArchivePage: React.FC = () => (
   <section className={styles.page}>
-    <h1 className={styles.visuallyHidden}>Archived seasons</h1>
+    <h1 className={styles.visuallyHidden}>Archive</h1>
     <ul className={styles.list}>
-      {archivedHomeSeasons.map((season) => (
-        <li key={season.id}>
-          <Link to={`/archive/${season.id}`} className={styles.link}>
-            {season.edition}.{season.label}
+      {editions.map((edition) => (
+        <li key={edition}>
+          <Link to={`/archive/${edition}`} className={styles.link}>
+            {edition}
           </Link>
         </li>
       ))}

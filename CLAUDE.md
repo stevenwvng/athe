@@ -24,7 +24,7 @@ Everything lives under `assets/`:
 assets/
   soft-open-flyer.webp
   cafe/athe-drink-menu.webp
-  home/ss26/<name>.webp                 # seasonal archive (ss26 = spring/summer 2026)
+  home/ss26/<name>.webp                 # archive 01 images (src/components/editions/Edition01.tsx)
   cooking/<dish-slug>/thumb.webp|mp4    # used by src/data/dishes.ts
   cooking/<dish-slug>/2.webp, 3.webp, video.mp4
   travel/<trip>/thumb.webp              # trip card image (src/data/trips.ts)
