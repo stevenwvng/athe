@@ -79,25 +79,3 @@
   border: none;
   cursor: pointer;
 }
-
-.filterTags {
-  margin-bottom: 1.5rem;
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.filterTag {
-  background: var(--surface-2);
-  color: var(--ink-primary);
-  padding: 0.25rem 0.75rem;
-  border-radius: 1rem;
-  font-size: 0.75rem;
-  border: none;
-  cursor: pointer;
-}
-
-.filterTagActive {
-  background: var(--plant-200);
-  color: white;
-}

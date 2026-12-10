@@ -2,7 +2,6 @@ export interface Dish {
   id: string;
   src: string;
   name: string;
-  tags: string[];
   images: string[];
   video: string;
   overview: string;
@@ -16,7 +15,6 @@ export const dishes: Dish[] = [
     id: "steamed-egg-with-minced-pork",
     src: "https://pub-e607f1b3e5cd407c80ae57baa3c09ecc.r2.dev/assets/cooking/steamed-egg-with-minced-pork/thumb.webp",
     name: "Steamed Egg with Minced Pork",
-    tags: ["Dinner", "Lunch"],
     images: [
       "https://pub-e607f1b3e5cd407c80ae57baa3c09ecc.r2.dev/assets/cooking/steamed-egg-with-minced-pork/thumb.webp",
       "https://pub-e607f1b3e5cd407c80ae57baa3c09ecc.r2.dev/assets/cooking/steamed-egg-with-minced-pork/2.webp",
@@ -43,7 +41,6 @@ export const dishes: Dish[] = [
     id: "iced-matcha-latte",
     src: "https://pub-e607f1b3e5cd407c80ae57baa3c09ecc.r2.dev/assets/cooking/iced-matcha-latte/thumb.mp4",
     name: "Iced Matcha Latte",
-    tags: ["Drinks"],
     images: [
       "https://pub-e607f1b3e5cd407c80ae57baa3c09ecc.r2.dev/assets/cooking/iced-matcha-latte/thumb.mp4",
       "https://pub-e607f1b3e5cd407c80ae57baa3c09ecc.r2.dev/assets/cooking/iced-matcha-latte/2.webp",
@@ -79,7 +76,6 @@ export const dishes: Dish[] = [
     id: "cola-ribs",
     src: "https://pub-e607f1b3e5cd407c80ae57baa3c09ecc.r2.dev/assets/cooking/cola-ribs/thumb.webp",
     name: "Cola and Soy Glazed Ribs",
-    tags: ["Dinner"],
     images: [
       "https://pub-e607f1b3e5cd407c80ae57baa3c09ecc.r2.dev/assets/cooking/cola-ribs/thumb.webp",
       "https://pub-e607f1b3e5cd407c80ae57baa3c09ecc.r2.dev/assets/cooking/cola-ribs/2.webp",
