@@ -35,6 +35,10 @@
   box-sizing: border-box;
 }
 
+html {
+  font-size: 120%;
+}
+
 body {
   font-family:
     "Inter",
@@ -47,6 +51,12 @@ body {
   line-height: 1.6;
   background-color: var(--surface-0);
   letter-spacing: 0.05em;
+  text-transform: lowercase;
+}
+
+/* Browsers reset text-transform on buttons; inputs keep that reset so typed text shows as typed. */
+button {
+  text-transform: inherit;
 }
 
 #root {
